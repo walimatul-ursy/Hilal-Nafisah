@@ -295,21 +295,20 @@ button:active,
 .btn:active {
   transform: scale(0.97);
 }
-    /* Efek kelopak bunga sakura jatuh */
-.sakura-layer {
+    .sakura-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 25;
+  z-index: 60;
 }
 
 .kelopak-sakura {
   position: absolute;
   top: -12%;
   border-radius: 100% 0 100% 10%;
-  background: linear-gradient(135deg, #ffd6e4 0%, #f9a8c4 65%, #f472b6 100%);
-  box-shadow: 0 1px 4px rgba(244, 114, 182, 0.22);
+  background: linear-gradient(135deg, #ffc2d9 0%, #f472b6 65%, #db2777 100%);
+  box-shadow: 0 2px 6px rgba(219, 39, 119, 0.25);
   opacity: 0;
   will-change: transform, opacity;
   animation-name: sakuraJatuh;
@@ -323,26 +322,18 @@ button:active,
     transform: translate3d(0, -5vh, 0) rotate(0deg);
   }
   12% {
-    opacity: 0.85;
+    opacity: 0.9;
   }
   50% {
     transform: translate3d(var(--geser-x, 28px), 50vh, 0) rotate(180deg);
   }
   88% {
-    opacity: 0.8;
+    opacity: 0.85;
   }
   100% {
     opacity: 0;
     transform: translate3d(calc(var(--geser-x, 28px) * -0.6), 106vh, 0) rotate(360deg);
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sakura-layer,
-  .kelopak-sakura {
-    display: none !important;
-  }
-}
   </style>
 </head>
 
@@ -1574,36 +1565,46 @@ button:active,
     return;
   }
 
-  const wadah = document.createElement('div');
-  wadah.className = 'sakura-layer';
-  wadah.setAttribute('aria-hidden', 'true');
+  function pasangSakura() {
+    if (document.querySelector('.sakura-layer')) return;
 
-  const jumlahKelopak = window.innerWidth < 640 ? 14 : 22;
-  const fragment = document.createDocumentFragment();
+    const wadah = document.createElement('div');
+    wadah.className = 'sakura-layer';
+    wadah.setAttribute('aria-hidden', 'true');
 
-  for (let i = 0; i < jumlahKelopak; i++) {
-    const kelopak = document.createElement('span');
-    kelopak.className = 'kelopak-sakura';
+    const jumlahKelopak = window.innerWidth < 640 ? 18 : 26;
+    const fragment = document.createDocumentFragment();
 
-    const ukuran = Math.round(9 + Math.random() * 8);
-    const kiriPersen = (Math.random() * 100).toFixed(2);
-    const durasi = (7 + Math.random() * 6).toFixed(2);
-    const jeda = -(Math.random() * 10).toFixed(2);
-    const geserX = Math.round((Math.random() * 2 - 1) * 42);
+    for (let i = 0; i < jumlahKelopak; i++) {
+      const kelopak = document.createElement('span');
+      kelopak.className = 'kelopak-sakura';
 
-    kelopak.style.width = ukuran + 'px';
-    kelopak.style.height = Math.round(ukuran * 0.72) + 'px';
-    kelopak.style.left = kiriPersen + '%';
-    kelopak.style.animationDuration = durasi + 's';
-    kelopak.style.animationDelay = jeda + 's';
-    kelopak.style.setProperty('--geser-x', geserX + 'px');
+      const ukuran = Math.round(11 + Math.random() * 8);
+      const kiriPersen = (Math.random() * 100).toFixed(2);
+      const durasi = (6.5 + Math.random() * 5).toFixed(2);
+      const jeda = -(Math.random() * 8).toFixed(2);
+      const geserX = Math.round((Math.random() * 2 - 1) * 44);
 
-    fragment.appendChild(kelopak);
+      kelopak.style.width = ukuran + 'px';
+      kelopak.style.height = Math.round(ukuran * 0.72) + 'px';
+      kelopak.style.left = kiriPersen + '%';
+      kelopak.style.animationDuration = durasi + 's';
+      kelopak.style.animationDelay = jeda + 's';
+      kelopak.style.setProperty('--geser-x', geserX + 'px');
+
+      fragment.appendChild(kelopak);
+    }
+
+    wadah.appendChild(fragment);
+    document.body.appendChild(wadah);
   }
 
-  wadah.appendChild(fragment);
-  document.body.appendChild(wadah);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', pasangSakura);
+  } else {
+    pasangSakura();
+  }
 })();
-  </script>
+</script>
 </body>
 </html>
