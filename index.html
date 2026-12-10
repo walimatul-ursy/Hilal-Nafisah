@@ -261,6 +261,40 @@
       background: #F8BBD0;
       border-radius: 9999px;
     }
+    .anim-masuk {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-masuk.muncul {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes mengambangHalus {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.anim-mengambang {
+  animation: mengambangHalus 3.6s ease-in-out infinite;
+}
+
+button,
+.btn {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.97);
+}
   </style>
 </head>
 
@@ -373,7 +407,7 @@
     </header>
 
     <!-- 2. KUTIPAN AYAT SUCI (QS. AR-RUM: 21) -->
-    <section class="px-6 py-10 reveal">
+    <section class="px-6 py-10 reveal anim-masuk">
       <div class="bg-gradient-to-br from-blush-700 via-blush-800 to-blush-900 text-white rounded-3xl p-8 sm:p-10 text-center relative overflow-hidden shadow-lg border border-rosegold-400/30">
         <div class="absolute top-0 right-0 w-36 h-36 bg-blush-300/10 rounded-full -mr-14 -mt-14"></div>
         <div class="absolute bottom-0 left-0 w-28 h-28 bg-rosegold-400/10 rounded-full -ml-10 -mb-10"></div>
@@ -388,7 +422,7 @@
     </section>
 
     <!-- 3. PROFIL MEMPELAI (EMBLEM INISIAL H & N) -->
-    <section id="couple" class="px-6 py-14 text-center reveal">
+    <section id="couple" class="px-6 py-14 text-center reveal anim-masuk">
       <p class="font-serif italic text-lg sm:text-xl text-blush-700 mb-3">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
       <p class="text-sm text-charcoal-700 max-w-md mx-auto mb-10 leading-relaxed">
         Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i serta kerabat dan teman-teman sekalian untuk menghadiri pernikahan kami :
@@ -452,7 +486,7 @@
     </section>
 
     <!-- 4. HITUNG MUNDUR & DETAIL ACARA (AKAD & RESEPSI) -->
-    <section id="event" class="px-6 py-12 reveal">
+    <section id="event" class="px-6 py-12 reveal anim-masuk">
       <!-- Countdown Timer menuju 27 Desember 2026 Pukul 09:00 WITA -->
       <div class="bg-gradient-to-br from-[#fce8ee]/90 to-white border border-blush-200 rounded-3xl p-7 sm:p-8 text-center mb-10 shadow-sm">
         <p class="uppercase tracking-[0.2em] text-xs text-rosegold-600 font-semibold mb-1">Menuju Hari Bahagia</p>
@@ -608,7 +642,7 @@
     </div>
 
     <!-- 5. OUR LOVE STORY (KISAH CINTA TIMELINE) -->
-    <section id="lovestory" class="px-6 py-14 reveal">
+    <section id="lovestory" class="px-6 py-14 reveal anim-masuk">
       <div class="text-center mb-10">
         <p class="uppercase tracking-[0.2em] text-xs text-rosegold-600 font-semibold mb-1.5">Our Love Story</p>
         <h3 class="font-serif text-3xl sm:text-4xl font-bold text-blush-800 mb-2">Muhammad Hilal Nazmi &amp; Siti Nafisah</h3>
@@ -683,7 +717,7 @@
     </section>
 
     <!-- 6. WEDDING GIFT (DANA HILAL & NAFISAH) -->
-    <section id="gift" class="px-6 py-12 reveal">
+    <section id="gift" class="px-6 py-12 reveal anim-masuk">
       <div class="bg-gradient-to-b from-[#fce8ee]/80 to-white border border-blush-200 rounded-3xl p-7 sm:p-9 text-center shadow-sm">
         <div class="w-12 h-12 rounded-full bg-blush-200/60 text-blush-700 flex items-center justify-center mx-auto mb-4">
           <i class="fa-solid fa-gift text-xl"></i>
@@ -738,7 +772,7 @@
     </section>
 
     <!-- 7. FORM RSVP & UCAPAN DOA (BUKU TAMU) -->
-    <section id="rsvp" class="px-6 py-12 reveal">
+    <section id="rsvp" class="px-6 py-12 reveal anim-masuk">
       <div class="text-center mb-8">
         <p class="uppercase tracking-[0.2em] text-xs text-rosegold-600 font-semibold mb-2">Konfirmasi &amp; Doa</p>
         <h3 class="font-serif text-3xl sm:text-4xl font-bold text-blush-800">RSVP &amp; Ucapan Restu</h3>
@@ -1460,6 +1494,31 @@
       triggerReveal();
       updateScrollProgress();
     }, { passive: true });
+  </script>
+  <script>
+(function () {
+  const targetAnimasi = document.querySelectorAll('.anim-masuk');
+  if (!targetAnimasi.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    targetAnimasi.forEach((el) => el.classList.add('muncul'));
+    return;
+  }
+
+  const pengamat = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('muncul');
+          pengamat.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+  );
+
+  targetAnimasi.forEach((el) => pengamat.observe(el));
+})();
   </script>
 </body>
 </html>
