@@ -295,6 +295,54 @@ button:active,
 .btn:active {
   transform: scale(0.97);
 }
+    /* Efek kelopak bunga sakura jatuh */
+.sakura-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 25;
+}
+
+.kelopak-sakura {
+  position: absolute;
+  top: -12%;
+  border-radius: 100% 0 100% 10%;
+  background: linear-gradient(135deg, #ffd6e4 0%, #f9a8c4 65%, #f472b6 100%);
+  box-shadow: 0 1px 4px rgba(244, 114, 182, 0.22);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation-name: sakuraJatuh;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sakuraJatuh {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(var(--geser-x, 28px), 50vh, 0) rotate(180deg);
+  }
+  88% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--geser-x, 28px) * -0.6), 106vh, 0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-layer,
+  .kelopak-sakura {
+    display: none !important;
+  }
+}
   </style>
 </head>
 
@@ -1518,6 +1566,43 @@ button:active,
   );
 
   targetAnimasi.forEach((el) => pengamat.observe(el));
+})();
+  </script>
+  <script>
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const wadah = document.createElement('div');
+  wadah.className = 'sakura-layer';
+  wadah.setAttribute('aria-hidden', 'true');
+
+  const jumlahKelopak = window.innerWidth < 640 ? 14 : 22;
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < jumlahKelopak; i++) {
+    const kelopak = document.createElement('span');
+    kelopak.className = 'kelopak-sakura';
+
+    const ukuran = Math.round(9 + Math.random() * 8);
+    const kiriPersen = (Math.random() * 100).toFixed(2);
+    const durasi = (7 + Math.random() * 6).toFixed(2);
+    const jeda = -(Math.random() * 10).toFixed(2);
+    const geserX = Math.round((Math.random() * 2 - 1) * 42);
+
+    kelopak.style.width = ukuran + 'px';
+    kelopak.style.height = Math.round(ukuran * 0.72) + 'px';
+    kelopak.style.left = kiriPersen + '%';
+    kelopak.style.animationDuration = durasi + 's';
+    kelopak.style.animationDelay = jeda + 's';
+    kelopak.style.setProperty('--geser-x', geserX + 'px');
+
+    fragment.appendChild(kelopak);
+  }
+
+  wadah.appendChild(fragment);
+  document.body.appendChild(wadah);
 })();
   </script>
 </body>
