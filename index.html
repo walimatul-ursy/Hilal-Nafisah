@@ -1348,96 +1348,110 @@ button:active,
     }
 
     async function postWishToSharedSheet(entry) {
-      if (!isGuestbookApiConfigured()) {
-        return { ok: false, skipped: true };
-      }
+  if (!isGuestbookApiConfigured()) {
+    return { ok: false, skipped: true };
+  }
 
-      const response = await fetch(GUESTBOOK_API_URL.trim(), {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8',
-        },
-        body: JSON.stringify({
-          name: entry.name,
-          status: entry.status,
-          message: entry.message,
-          time: entry.time,
-        }),
-      });
+  const response = await fetch(GUESTBOOK_API_URL.trim(), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=utf-8',
+    },
+    body: JSON.stringify({
+      name: entry.name,
+      status: entry.status,
+      message: entry.message,
+      time: entry.time,
+    }),
+  });
 
-      if (!response.ok) {
-        throw new Error(`Gagal mengirim ke Apps Script (HTTP ${response.status})`);
-      }
+  if (!response.ok) {
+    throw new Error(`Gagal mengirim ke Apps Script (HTTP ${response.status})`);
+  }
 
-      const resultText = await response.text();
-      try {
-        const resultJson = JSON.parse(resultText);
-        if (resultJson && resultJson.success === false) {
-          throw new Error(resultJson.error || 'Apps Script menolak data');
-        }
-      } catch (parseErr) {
-        // Mengabaikan error parsing bila respons bukan JSON terstruktur
-      }
+  const resultText = await response.text();
 
-      return { ok: true };
+  if (resultText.trim()) {
+    let resultJson;
+
+    try {
+      resultJson = JSON.parse(resultText);
+    } catch {
+      // Respons teks biasa tetap diperbolehkan jika API tidak mengirim JSON.
     }
 
-    const rsvpForm = document.getElementById('rsvp-form');
-    const rsvpSubmitBtn = rsvpForm ? rsvpForm.querySelector('button[type="submit"]') : null;
-    let isSubmittingRsvp = false;
+    if (resultJson?.success === false) {
+      throw new Error(resultJson.error || 'Apps Script menolak data');
+    }
+  }
 
-    rsvpForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (isSubmittingRsvp) return;
+  return { ok: true };
+}
 
-      const nameInput = document.getElementById('guest-name');
-      const statusInput = document.getElementById('attendance');
-      const wishesInput = document.getElementById('wishes');
+const rsvpForm = document.getElementById('rsvp-form');
 
-      const newEntry = {
-        name: nameInput.value.trim(),
-        status: statusInput.value,
-        message: wishesInput.value.trim(),
-        time: 'Baru saja',
-      };
+if (rsvpForm) {
+  const rsvpSubmitBtn = rsvpForm.querySelector('button[type="submit"]');
+  let isSubmittingRsvp = false;
 
-      if (!newEntry.name || !newEntry.message) return;
+  rsvpForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (isSubmittingRsvp) return;
 
-      isSubmittingRsvp = true;
-      const originalBtnHtml = rsvpSubmitBtn ? rsvpSubmitBtn.innerHTML : '';
+    const nameInput = document.getElementById('guest-name');
+    const statusInput = document.getElementById('attendance');
+    const wishesInput = document.getElementById('wishes');
+
+    if (!nameInput || !statusInput || !wishesInput) return;
+
+    const newEntry = {
+      name: nameInput.value.trim(),
+      status: statusInput.value,
+      message: wishesInput.value.trim(),
+      time: 'Baru saja',
+    };
+
+    if (!newEntry.name || !newEntry.message) return;
+
+    isSubmittingRsvp = true;
+    const originalBtnHtml = rsvpSubmitBtn?.innerHTML ?? '';
+
+    if (rsvpSubmitBtn) {
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin mr-2" aria-hidden="true"></i> Mengirim Ucapan...';
+    }
+
+    const currentLocal = getLocalWishes();
+    currentLocal.unshift(newEntry);
+    saveLocalWishes(currentLocal);
+    cachedWishes = currentLocal;
+    renderWishes(cachedWishes);
+
+    try {
+      const apiResult = await postWishToSharedSheet(newEntry);
+      wishesInput.value = '';
+
+      if (apiResult.ok) {
+        showToast('Ucapan tersimpan dan dapat dilihat tamu lain!');
+        await fetchSharedWishes();
+      } else {
+        showToast('Terima kasih atas ucapan & doa restu Anda!');
+      }
+    } catch (error) {
+      console.warn('Pengiriman ke Apps Script gagal, tersimpan lokal:', error);
+      wishesInput.value = '';
+      showToast('Ucapan tersimpan di perangkat ini (cek koneksi untuk sinkronisasi).');
+    } finally {
+      isSubmittingRsvp = false;
+
       if (rsvpSubmitBtn) {
-        rsvpSubmitBtn.disabled = true;
-        rsvpSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Mengirim Ucapan...';
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.innerHTML = originalBtnHtml;
       }
-
-      const currentLocal = getLocalWishes();
-      currentLocal.unshift(newEntry);
-      saveLocalWishes(currentLocal);
-      cachedWishes = currentLocal;
-      renderWishes(cachedWishes);
-
-      try {
-        const apiResult = await postWishToSharedSheet(newEntry);
-        wishesInput.value = '';
-        if (apiResult.ok) {
-          showToast('Ucapan tersimpan dan dapat dilihat tamu lain!');
-          await fetchSharedWishes();
-        } else {
-          showToast('Terima kasih atas ucapan & doa restu Anda!');
-        }
-      } catch (err) {
-        console.warn('Pengiriman ke Apps Script gagal, tersimpan lokal:', err);
-        wishesInput.value = '';
-        showToast('Ucapan tersimpan di perangkat ini (cek koneksi untuk sinkronisasi).');
-      } finally {
-        isSubmittingRsvp = false;
-        if (rsvpSubmitBtn) {
-          rsvpSubmitBtn.disabled = false;
-          rsvpSubmitBtn.innerHTML = originalBtnHtml;
-        }
-      }
-    });
-
+    }
+  });
+}
     renderWishes();
     fetchSharedWishes();
 
