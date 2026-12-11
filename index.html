@@ -290,46 +290,6 @@ button:active,
 .btn:active {
   transform: scale(0.97);
 }
-    .sakura-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 60;
-}
-
-.kelopak-sakura {
-  position: absolute;
-  top: -12%;
-  border-radius: 100% 0 100% 10%;
-  background: linear-gradient(135deg, #f472b6 0%, #db2777 55%, #9d174d 100%);
-  box-shadow: 0 2px 8px rgba(157, 23, 77, 0.35);
-  opacity: 0;
-  will-change: transform, opacity;
-  animation-name: sakuraJatuh;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-@keyframes sakuraJatuh {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, -5vh, 0) rotate(0deg);
-  }
-  12% {
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(var(--geser-x, 28px), 50vh, 0) rotate(180deg);
-  }
-  88% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(calc(var(--geser-x, 28px) * -0.6), 106vh, 0) rotate(360deg);
-  }
-}
   </style>
 </head>
 
@@ -1572,52 +1532,5 @@ if (rsvpForm) {
   targetAnimasi.forEach((el) => pengamat.observe(el));
 })();
   </script>
-  <script>
-(function () {
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return;
-  }
-
-  function pasangSakura() {
-    if (document.querySelector('.sakura-layer')) return;
-
-    const wadah = document.createElement('div');
-    wadah.className = 'sakura-layer';
-    wadah.setAttribute('aria-hidden', 'true');
-
-    const jumlahKelopak = window.innerWidth < 640 ? 18 : 26;
-    const fragment = document.createDocumentFragment();
-
-    for (let i = 0; i < jumlahKelopak; i++) {
-      const kelopak = document.createElement('span');
-      kelopak.className = 'kelopak-sakura';
-
-      const ukuran = Math.round(11 + Math.random() * 8);
-      const kiriPersen = (Math.random() * 100).toFixed(2);
-      const durasi = (6.5 + Math.random() * 5).toFixed(2);
-      const jeda = -(Math.random() * 8).toFixed(2);
-      const geserX = Math.round((Math.random() * 2 - 1) * 44);
-
-      kelopak.style.width = ukuran + 'px';
-      kelopak.style.height = Math.round(ukuran * 0.72) + 'px';
-      kelopak.style.left = kiriPersen + '%';
-      kelopak.style.animationDuration = durasi + 's';
-      kelopak.style.animationDelay = jeda + 's';
-      kelopak.style.setProperty('--geser-x', geserX + 'px');
-
-      fragment.appendChild(kelopak);
-    }
-
-    wadah.appendChild(fragment);
-    document.body.appendChild(wadah);
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', pasangSakura);
-  } else {
-    pasangSakura();
-  }
-})();
-</script>
 </body>
 </html>
