@@ -230,26 +230,21 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .animate-float,
-      .ambient-petal,
-      .ambient-sparkle,
-      .wish-card-anim,
-      #opening-cover.is-opening,
-      .opening-ring,
-      #main-content.is-entering #home > * {
-        animation: none !important;
-      }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      #opening-cover,
-      #gift-accounts-wrapper,
-      #scroll-progress-bar {
-        transition-duration: 0.01ms !important;
-      }
-    }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal,
+  .anim-masuk {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
 
     ::-webkit-scrollbar {
       width: 6px;
