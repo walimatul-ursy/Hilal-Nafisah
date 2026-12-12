@@ -193,29 +193,18 @@
     }
 
     #opening-cover {
-      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
     #opening-cover.is-opening {
-      animation: veilSweepUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      opacity: 0;
+      transform: translateY(-18px);
       pointer-events: none;
     }
 
-    .opening-ring {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 14rem;
-      height: 14rem;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(183, 110, 121, 0.55);
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.28), inset 0 0 20px rgba(248, 187, 208, 0.35);
-      animation: openingSparkleBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
     #main-content.is-entering #home > * {
-      animation: heroEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: heroEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     #main-content.is-entering #home > *:nth-child(2) {
