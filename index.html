@@ -1573,5 +1573,126 @@ if (rsvpForm) {
   targetAnimasi.forEach((el) => pengamat.observe(el));
 })();
   </script>
+  
+  <!-- Tombol Auto Scroll -->
+<button id="auto-scroll-btn" type="button" aria-label="Toggle Auto Scroll"
+  class="fixed bottom-20 right-4 z-40 px-3.5 py-2 rounded-full bg-white/95 text-[#6A093D] border border-rosegold-300 shadow-md text-xs font-semibold flex items-center gap-1.5 backdrop-blur-sm transition hover:bg-blush-50">
+  <i id="auto-scroll-icon" class="fa-solid fa-pause text-[10px] text-rosegold-500"></i>
+  <span id="auto-scroll-label">Pause Scroll</span>
+</button>
+
+<script>
+  (function () {
+    const btn = document.getElementById("auto-scroll-btn");
+    const icon = document.getElementById("auto-scroll-icon");
+    const label = document.getElementById("auto-scroll-label");
+
+    let isAutoScrolling = false;
+    let rafId = null;
+    let lastTime = null;
+    let subPixel = 0;
+
+    // Kecepatan scroll dalam pixel per detik (28 = santai & nyaman dibaca)
+    const speedPxPerSec = 28;
+    // Jeda sebelum mulai scroll otomatis setelah halaman dimuat (ms)
+    const startDelayMs = 1500;
+
+    function updateButtonUI() {
+      if (isAutoScrolling) {
+        icon.className = "fa-solid fa-pause text-[10px] text-rosegold-500";
+        label.textContent = "Pause Scroll";
+        btn.classList.add("ring-2", "ring-rosegold-400/50");
+      } else {
+        icon.className = "fa-solid fa-play text-[10px] text-rosegold-500";
+        label.textContent = "Auto Scroll";
+        btn.classList.remove("ring-2", "ring-rosegold-400/50");
+      }
+    }
+
+    function stopAutoScroll() {
+      isAutoScrolling = false;
+      lastTime = null;
+      subPixel = 0;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      updateButtonUI();
+    }
+
+    function stepScroll(timestamp) {
+      if (!isAutoScrolling) return;
+      if (!lastTime) lastTime = timestamp;
+
+      const deltaSec = (timestamp - lastTime) / 1000;
+      lastTime = timestamp;
+
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+
+      if (window.scrollY >= maxScroll - 1) {
+        stopAutoScroll();
+        return;
+      }
+
+      subPixel += speedPxPerSec * deltaSec;
+      const movePx = Math.floor(subPixel);
+
+      if (movePx >= 1) {
+        window.scrollBy(0, movePx);
+        subPixel -= movePx;
+      }
+
+      rafId = requestAnimationFrame(stepScroll);
+    }
+
+    function startAutoScroll() {
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      if (window.scrollY >= maxScroll - 2) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      isAutoScrolling = true;
+      lastTime = null;
+      subPixel = 0;
+      updateButtonUI();
+      rafId = requestAnimationFrame(stepScroll);
+    }
+
+    btn.addEventListener("click", function () {
+      if (isAutoScrolling) {
+        stopAutoScroll();
+      } else {
+        startAutoScroll();
+      }
+    });
+
+    // Hentikan otomatis kalau user menyentuh layar atau scroll manual
+    ["touchstart", "wheel", "pointerdown"].forEach(function (evtName) {
+      window.addEventListener(
+        evtName,
+        function (e) {
+          if (isAutoScrolling && !btn.contains(e.target)) {
+            stopAutoScroll();
+          }
+        },
+        { passive: true }
+      );
+    });
+
+    // Jalankan otomatis setelah halaman selesai dimuat
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        if (!isAutoScrolling) {
+          startAutoScroll();
+        }
+      }, startDelayMs);
+    });
+  })();
+</script>
 </body>
 </html>
