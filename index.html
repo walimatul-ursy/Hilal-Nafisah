@@ -1005,7 +1005,7 @@ button:active,
       }
     });
 
-    // 3. Buka Undangan dengan Animasi Tirai & Kilau Halus
+    // 3. Buka Undangan dengan Transisi Fade & Slide Halus
     let isOpeningInvitation = false;
     document.getElementById('open-invitation-btn').addEventListener('click', () => {
       if (isOpeningInvitation) return;
@@ -1013,19 +1013,9 @@ button:active,
 
       const cover = document.getElementById('opening-cover');
       const mainContent = document.getElementById('main-content');
-     // const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const autoScrollBtn = document.getElementById('auto-scroll-btn');
 
-      // Memicu pemutaran MP3 langsung pada interaksi klik tombol Buka Undangan
       playBackgroundMusic();
-
-      
-        const ring = document.createElement('div');
-        ring.className = 'opening-ring';
-        ring.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(ring);
-        setTimeout(() => ring.remove(), 1000);
-      
-
       cover.classList.add('is-opening');
 
       setTimeout(() => {
@@ -1037,15 +1027,16 @@ button:active,
         document.getElementById('body-lock').classList.remove('overflow-hidden');
         document.getElementById('bottom-nav').classList.remove('hidden');
         document.getElementById('music-toggle-btn').classList.remove('hidden');
+        if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
         document.getElementById('ambient-particles').classList.remove('hidden');
         initAmbientParticles();
         triggerReveal();
         updateScrollProgress();
-      }, 280);
+      }, 260);
 
       setTimeout(() => {
         cover.classList.add('hidden');
-      }, 1080);
+      }, 650);
     });
 
     // 4. Countdown Timer Real-Time menuju 27 Desember 2026 Pukul 09:00 WITA (UTC+8)
