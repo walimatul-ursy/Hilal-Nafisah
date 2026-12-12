@@ -982,18 +982,18 @@ button:active,
 
       const cover = document.getElementById('opening-cover');
       const mainContent = document.getElementById('main-content');
-      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+     // const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Memicu pemutaran MP3 langsung pada interaksi klik tombol Buka Undangan
       playBackgroundMusic();
 
-      if (!prefersReduced) {
+      
         const ring = document.createElement('div');
         ring.className = 'opening-ring';
         ring.setAttribute('aria-hidden', 'true');
         document.body.appendChild(ring);
         setTimeout(() => ring.remove(), 1000);
-      }
+      
 
       cover.classList.add('is-opening');
 
@@ -1010,11 +1010,11 @@ button:active,
         initAmbientParticles();
         triggerReveal();
         updateScrollProgress();
-      }, prefersReduced ? 10 : 280);
+      }, 280);
 
       setTimeout(() => {
         cover.classList.add('hidden');
-      }, prefersReduced ? 20 : 1080);
+      }, 1080);
     });
 
     // 4. Countdown Timer Real-Time menuju 27 Desember 2026 Pukul 09:00 WITA (UTC+8)
