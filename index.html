@@ -1684,14 +1684,21 @@ if (rsvpForm) {
       );
     });
 
-    // Jalankan otomatis setelah halaman selesai dimuat
-    window.addEventListener("load", function () {
+    function scheduleAutoStart() {
       setTimeout(function () {
         if (!isAutoScrolling) {
           startAutoScroll();
         }
       }, startDelayMs);
-    });
+    }
+
+    updateButtonUI();
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", scheduleAutoStart, { once: true });
+    } else {
+      scheduleAutoStart();
+    }
   })();
 </script>
 </body>
