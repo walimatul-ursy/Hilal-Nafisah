@@ -1597,9 +1597,8 @@ if (rsvpForm) {
     let subPixel = 0;
     let startTimer = null;
 
-    // Kecepatan scroll dalam pixel per detik (28 = santai & nyaman dibaca)
+    // Coba mulai dari 45–55; kalau masih terasa patah di HP, turunkan ke 40–45
     const speedPxPerSec = 55;
-    // Jeda setelah tombol Buka Undangan diklik sebelum mulai scroll otomatis (ms)
     const startDelayAfterOpenMs = 1200;
 
     function isCoverActive() {
@@ -1631,6 +1630,7 @@ if (rsvpForm) {
       isAutoScrolling = false;
       lastTime = null;
       subPixel = 0;
+      document.documentElement.style.scrollBehavior = "";
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = null;
@@ -1640,9 +1640,20 @@ if (rsvpForm) {
 
     function stepScroll(timestamp) {
       if (!isAutoScrolling) return;
-      if (!lastTime) lastTime = timestamp;
+      if (lastTime === null) {
+        lastTime = timestamp;
+        rafId = requestAnimationFrame(stepScroll);
+        return;
+      }
 
-      const deltaSec = Math.min(0.1, (timestamp - lastTime) / 1000);
+      const elapsedMs = timestamp - lastTime;
+      // Abaikan lonjakan frame terlalu besar (misalnya pindah tab)
+      if (elapsedMs > 250) {
+        lastTime = timestamp;
+        rafId = requestAnimationFrame(stepScroll);
+        return;
+      }
+
       lastTime = timestamp;
 
       const maxScroll = Math.max(
@@ -1655,11 +1666,11 @@ if (rsvpForm) {
         return;
       }
 
-      subPixel += speedPxPerSec * deltaSec;
+      subPixel += (speedPxPerSec * elapsedMs) / 1000;
       const movePx = Math.floor(subPixel);
 
       if (movePx >= 1) {
-        window.scrollBy(0, movePx);
+        window.scrollTo(0, window.scrollY + movePx);
         subPixel -= movePx;
       }
 
@@ -1675,8 +1686,9 @@ if (rsvpForm) {
       if (maxScroll <= 2) return;
 
       if (window.scrollY >= maxScroll - 2) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
       }
+      document.documentElement.style.scrollBehavior = "auto";
       isAutoScrolling = true;
       lastTime = null;
       subPixel = 0;
@@ -1703,7 +1715,6 @@ if (rsvpForm) {
       });
     }
 
-    // Hentikan otomatis kalau user menyentuh layar atau scroll manual setelah cover terbuka
     ["touchstart", "wheel", "pointerdown"].forEach(function (evtName) {
       window.addEventListener(
         evtName,
