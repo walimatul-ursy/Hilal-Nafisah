@@ -1565,7 +1565,7 @@ if (rsvpForm) {
   
   <!-- Tombol Auto Scroll Bulat (Kiri, Ukuran & Tinggi Sejajar Tombol Musik) -->
 <button id="auto-scroll-btn" type="button" aria-label="Toggle Auto Scroll" title="Auto Scroll"
-  class="fixed top-4 left-4 z-40 w-11 h-11 rounded-full bg-white/95 text-[#6A093D] border border-rosegold-300 shadow-md flex items-center justify-center backdrop-blur-sm transition hover:bg-blush-50">
+  class="fixed top-4 left-4 z-40 w-11 h-11 rounded-full bg-white/95 text-[#6A093D] border border-rosegold-300 shadow-md flex items-center justify-center backdrop-blur-sm transition hover:bg-blush-50 hidden">
   <i id="auto-scroll-icon" class="fa-solid fa-play text-sm text-rosegold-500"></i>
   <span id="auto-scroll-label" class="sr-only">Auto Scroll</span>
 </button>
@@ -1587,7 +1587,7 @@ if (rsvpForm) {
     let startTimer = null;
 
     // Coba mulai dari 45–55; kalau masih terasa patah di HP, turunkan ke 40–45
-    const speedPxPerSec = 50;
+    const speedPxPerSec = 45;
     const startDelayAfterOpenMs = 1500;
 
     function isCoverActive() {
