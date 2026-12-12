@@ -228,7 +228,7 @@
     #main-content.is-entering #home > *:nth-child(4) {
       animation-delay: 0.26s;
     }
-
+/*
     @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -245,7 +245,7 @@
     transform: none !important;
   }
 }
-
+*/
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -1417,7 +1417,7 @@ if (rsvpForm) {
     let particlesInitialized = false;
     function initAmbientParticles() {
       if (particlesInitialized) return;
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
       const container = document.getElementById('ambient-particles');
       if (!container) return;
@@ -1463,9 +1463,9 @@ if (rsvpForm) {
     let revealObserver = null;
     function triggerReveal() {
       const reveals = document.querySelectorAll('.reveal');
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        reveals.forEach((el) => el.classList.add('active'));
-        return;
+     // if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+       // reveals.forEach((el) => el.classList.add('active'));
+      // return;
       }
 
       if ('IntersectionObserver' in window) {
