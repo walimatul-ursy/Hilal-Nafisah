@@ -197,26 +197,32 @@
       will-change: opacity, transform;
     }
 
+    #opening-cover {
+      transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
     #opening-cover.is-opening {
       opacity: 0;
-      transform: translateY(-18px);
+      transform: translateY(-28px);
       pointer-events: none;
     }
 
     #main-content.is-entering #home > * {
-      animation: heroEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: heroEntrance 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     #main-content.is-entering #home > *:nth-child(2) {
-      animation-delay: 0.1s;
+      animation-delay: 0.12s;
     }
 
     #main-content.is-entering #home > *:nth-child(3) {
-      animation-delay: 0.18s;
+      animation-delay: 0.22s;
     }
 
     #main-content.is-entering #home > *:nth-child(4) {
-      animation-delay: 0.26s;
+      animation-delay: 0.32s;
     }
 /*
     @media (prefers-reduced-motion: reduce) {
@@ -1018,6 +1024,12 @@ button:active,
       playBackgroundMusic();
       cover.classList.add('is-opening');
 
+      // Sembunyikan cover setelah fade selesai agar tidak menghalangi interaksi
+      setTimeout(() => {
+        cover.classList.add('hidden');
+      }, 620);
+
+      // Munculkan konten utama & tombol-tombol secara bertahap setelah cover mulai menghilang
       setTimeout(() => {
         mainContent.classList.remove('hidden');
         mainContent.classList.add('is-entering');
@@ -1032,11 +1044,7 @@ button:active,
         initAmbientParticles();
         triggerReveal();
         updateScrollProgress();
-      }, 260);
-
-      setTimeout(() => {
-        cover.classList.add('hidden');
-      }, 650);
+      }, 420);
     });
 
     // 4. Countdown Timer Real-Time menuju 27 Desember 2026 Pukul 09:00 WITA (UTC+8)
@@ -1579,7 +1587,7 @@ if (rsvpForm) {
 
     // Coba mulai dari 45–55; kalau masih terasa patah di HP, turunkan ke 40–45
     const speedPxPerSec = 45;
-    const startDelayAfterOpenMs = 1500;
+    const startDelayAfterOpenMs = 2000;
 
     function isCoverActive() {
       if (!cover) return false;
