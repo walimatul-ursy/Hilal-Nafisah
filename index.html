@@ -1586,30 +1586,48 @@ if (rsvpForm) {
     const btn = document.getElementById("auto-scroll-btn");
     const icon = document.getElementById("auto-scroll-icon");
     const label = document.getElementById("auto-scroll-label");
+    const openBtn = document.getElementById("open-invitation-btn");
+    const cover = document.getElementById("opening-cover");
+
+    if (!btn || !icon || !label) return;
 
     let isAutoScrolling = false;
     let rafId = null;
     let lastTime = null;
     let subPixel = 0;
+    let startTimer = null;
 
     // Kecepatan scroll dalam pixel per detik (28 = santai & nyaman dibaca)
     const speedPxPerSec = 28;
-    // Jeda sebelum mulai scroll otomatis setelah halaman dimuat (ms)
-    const startDelayMs = 1500;
+    // Jeda setelah tombol Buka Undangan diklik sebelum mulai scroll otomatis (ms)
+    const startDelayAfterOpenMs = 1200;
+
+    function isCoverActive() {
+      if (!cover) return false;
+      return !cover.classList.contains("hidden");
+    }
 
     function updateButtonUI() {
       if (isAutoScrolling) {
-        icon.className = "fa-solid fa-pause text-[10px] text-rosegold-500";
+        icon.className = "fa-solid fa-pause text-sm text-rosegold-500";
         label.textContent = "Pause Scroll";
         btn.classList.add("ring-2", "ring-rosegold-400/50");
       } else {
-        icon.className = "fa-solid fa-play text-[10px] text-rosegold-500";
+        icon.className = "fa-solid fa-play text-sm text-rosegold-500";
         label.textContent = "Auto Scroll";
         btn.classList.remove("ring-2", "ring-rosegold-400/50");
       }
     }
 
+    function clearPendingStart() {
+      if (startTimer) {
+        clearTimeout(startTimer);
+        startTimer = null;
+      }
+    }
+
     function stopAutoScroll() {
+      clearPendingStart();
       isAutoScrolling = false;
       lastTime = null;
       subPixel = 0;
@@ -1624,7 +1642,7 @@ if (rsvpForm) {
       if (!isAutoScrolling) return;
       if (!lastTime) lastTime = timestamp;
 
-      const deltaSec = (timestamp - lastTime) / 1000;
+      const deltaSec = Math.min(0.1, (timestamp - lastTime) / 1000);
       lastTime = timestamp;
 
       const maxScroll = Math.max(
@@ -1649,10 +1667,13 @@ if (rsvpForm) {
     }
 
     function startAutoScroll() {
+      clearPendingStart();
       const maxScroll = Math.max(
         0,
         document.documentElement.scrollHeight - window.innerHeight
       );
+      if (maxScroll <= 2) return;
+
       if (window.scrollY >= maxScroll - 2) {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -1671,34 +1692,35 @@ if (rsvpForm) {
       }
     });
 
-    // Hentikan otomatis kalau user menyentuh layar atau scroll manual
+    if (openBtn) {
+      openBtn.addEventListener("click", function () {
+        clearPendingStart();
+        startTimer = setTimeout(function () {
+          if (!isAutoScrolling) {
+            startAutoScroll();
+          }
+        }, startDelayAfterOpenMs);
+      });
+    }
+
+    // Hentikan otomatis kalau user menyentuh layar atau scroll manual setelah cover terbuka
     ["touchstart", "wheel", "pointerdown"].forEach(function (evtName) {
       window.addEventListener(
         evtName,
         function (e) {
-          if (isAutoScrolling && !btn.contains(e.target)) {
+          if (btn.contains(e.target)) return;
+          if (isCoverActive() && evtName !== "wheel") return;
+          if (isAutoScrolling) {
             stopAutoScroll();
+          } else if (!isCoverActive()) {
+            clearPendingStart();
           }
         },
         { passive: true }
       );
     });
 
-    function scheduleAutoStart() {
-      setTimeout(function () {
-        if (!isAutoScrolling) {
-          startAutoScroll();
-        }
-      }, startDelayMs);
-    }
-
     updateButtonUI();
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", scheduleAutoStart, { once: true });
-    } else {
-      scheduleAutoStart();
-    }
   })();
 </script>
 </body>
