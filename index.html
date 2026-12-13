@@ -201,13 +201,14 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(28px) scale(0.988);
-      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(0, 18px, 0) scale(0.992);
+      transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
     .reveal.active {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .wish-card-anim {
@@ -1577,8 +1578,8 @@ if (rsvpForm) {
             },
             {
               root: null,
-              rootMargin: '0px 0px -55px 0px',
-              threshold: 0.08,
+              rootMargin: '0px 0px -24px 0px',
+              threshold: 0.06,
             }
           );
         }
