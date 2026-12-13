@@ -384,18 +384,21 @@ button:active,
   </button>
 
   <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
-  <main id="main-content" class="max-w-2xl mx-auto bg-[#fdf6f8] shadow-2xl shadow-blush-900/10 min-h-screen relative pb-28 hidden opacity-0 transition-opacity duration-700 overflow-hidden">
-    <!-- Background Seluruh Isi Undangan dari GitHub -->
-    <div class="fixed inset-0 max-w-2xl mx-auto pointer-events-none select-none z-0" aria-hidden="true">
-      <img
-        src="https://raw.githubusercontent.com/walimatul-ursy/Hilal-Nafisah/main/Background-isiundangan.jpg"
-        alt=""
-        class="w-full h-full object-cover object-center opacity-75"
-      />
-      <!-- Overlay tipis agar teks & kartu tetap mudah dibaca -->
-      <div class="absolute inset-0 bg-[#fdf6f8]/25"></div>
-    </div>
-
+  <!-- Background Seluruh Isi Undangan (Terkunci Stabil Saat Scroll Cepat) -->
+  <div
+    class="fixed -top-[10vh] left-1/2 -translate-x-1/2 w-full max-w-2xl h-[120vh] pointer-events-none select-none z-0"
+    style="backface-visibility: hidden; -webkit-backface-visibility: hidden;"
+    aria-hidden="true"
+  >
+    <img
+      src="https://raw.githubusercontent.com/walimatul-ursy/Hilal-Nafisah/main/Background-isiundangan.jpg"
+      alt=""
+      class="w-full h-full object-cover object-center opacity-75"
+    />
+    <div class="absolute inset-0 bg-[#fdf6f8]/25"></div>
+  </div>
+  
+  <main id="main-content" class="max-w-2xl mx-auto bg-transparent shadow-2xl shadow-blush-900/10 min-h-screen relative pb-28 hidden opacity-0 transition-opacity duration-700 overflow-hidden">
     <!-- Pembungkus Seluruh Section Agar Berada di Atas Background -->
     <div class="relative z-10">
       
