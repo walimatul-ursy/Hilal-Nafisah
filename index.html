@@ -1308,7 +1308,7 @@ button:active,
       div.textContent = String(str ?? '');
       return div.innerHTML;
     }
-
+    
     function renderWishes(wishesOverride) {
       const wishes = Array.isArray(wishesOverride) ? wishesOverride : getWishes();
       const listEl = document.getElementById('wishes-list');
@@ -1328,15 +1328,15 @@ button:active,
             badgeClass = 'bg-amber-50 text-amber-800 border-amber-200';
           }
           return `
-            <div class="wish-card-anim bg-white p-4 rounded-2xl border border-blush-200/80 shadow-sm hover:shadow-md transition-shadow duration-300">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <h5 class="font-semibold text-sm text-blush-800">${escapeHTML(item.name)}</h5>
-                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">
+            <div class="wish-card-anim bg-white p-4 rounded-2xl border border-blush-200/80 shadow-sm hover:shadow-md transition-shadow duration-300 max-w-full overflow-hidden">
+              <div class="flex items-center justify-between gap-2 mb-1.5 min-w-0">
+                <h5 class="font-semibold text-sm text-blush-800 break-words min-w-0">${escapeHTML(item.name)}</h5>
+                <span class="shrink-0 text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${badgeClass}">
                   ${escapeHTML(item.status)}
                 </span>
               </div>
-              <p class="text-xs sm:text-sm text-charcoal-700 leading-relaxed mb-2">${escapeHTML(item.message)}</p>
-              <span class="text-[10px] text-rosegold-600">${escapeHTML(item.time)}</span>
+              <p class="text-xs sm:text-sm text-charcoal-700 leading-relaxed mb-2 break-words">${escapeHTML(item.message)}</p>
+              <span class="block text-[10px] text-rosegold-600 break-words">${escapeHTML(item.time)}</span>
             </div>
           `;
         })
