@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
   <!-- Font Awesome untuk Ikon -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -336,10 +337,13 @@ button:active,
     }   
     
     .responsive-cover-kicker {
-      font-size: clamp(13px, 3.6vw, 18px);
-      letter-spacing: clamp(0.05em, 0.22vw, 0.14em);
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(22px, 6.2vw, 32px);
+      letter-spacing: 0.03em;
+      line-height: 1.15;
       margin-top: 0;
-      transform: translateY(-6px);
+      transform: translateY(-4px);
+    }
     }
     
     #open-invitation-btn.responsive-cover-btn {
@@ -392,8 +396,8 @@ button:active,
       
       <!-- Konten Utama Cover -->
     <div class="relative z-10 max-w-[330px] w-full flex flex-col items-center space-y-2.5">
-      <p class="uppercase responsive-cover-kicker font-serif font-black text-[#6A093D] [-webkit-text-stroke:0.35px_#6A093D] text-center">
-        WALIMATUL &rsquo;URSY
+      <p class="responsive-cover-kicker font-normal text-[#6A093D] text-center">
+      Walimatul &rsquo;Ursy
       </p>
 
       <!-- Logo Nama Cover (Dengan Animasi Mengambang Halus) -->
@@ -1269,7 +1273,7 @@ button:active,
       } catch (err) {
         console.warn('Gagal membaca ucapan tersimpan lokal:', err);
       }
-      return defaultWishes.slice();
+      return [];
     }
 
     function saveLocalWishes(wishesArray) {
@@ -1372,7 +1376,7 @@ button:active,
           saveLocalWishes(cleaned);
           renderWishes(cleaned);
         } else {
-          cachedWishes = defaultWishes.slice();
+          cachedWishes = [];
           renderWishes(cachedWishes);
         }
       } catch (err) {
