@@ -384,10 +384,22 @@ button:active,
   </button>
 
   <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
-  <main id="main-content" class="max-w-2xl mx-auto bg-[#fdf6f8] shadow-2xl shadow-blush-900/10 min-h-screen relative pb-28 hidden opacity-0 transition-opacity duration-700">
+  <main id="main-content" class="max-w-2xl mx-auto bg-[#fdf6f8] shadow-2xl shadow-blush-900/10 min-h-screen relative pb-28 hidden opacity-0 transition-opacity duration-700 overflow-hidden">
+    <!-- Background Seluruh Isi Undangan dari GitHub -->
+    <div class="fixed inset-0 max-w-2xl mx-auto pointer-events-none select-none z-0" aria-hidden="true">
+      <img
+        src="https://raw.githubusercontent.com/walimatul-ursy/Hilal-Nafisah/main/Background-isiundangan.jpg"
+        alt=""
+        class="w-full h-full object-cover object-center opacity-45"
+      />
+      <div class="absolute inset-0 bg-[#fdf6f8]/55"></div>
+    </div>
 
+    <!-- Pembungkus Seluruh Section Agar Berada di Atas Background -->
+    <div class="relative z-10">
+      
     <!-- HERO SECTION (ILUSTRASI FLORAL & MONOGRAM) -->
-    <header id="home" class="relative pt-16 pb-16 px-6 text-center overflow-hidden bg-gradient-to-b from-[#fce8ee] via-[#fdf6f8] to-[#fdf6f8]">
+    <header id="home" class="relative pt-16 pb-16 px-6 text-center overflow-hidden bg-transparent">
       
       <!-- Ornamen Floral Atas (Rangkaian Bunga Cantik) -->
       <div class="flex justify-center mb-1 select-none" aria-hidden="true">
@@ -823,7 +835,7 @@ button:active,
     </section>
 
     <!-- 8. PENUTUP -->
-    <footer class="px-6 pt-10 pb-12 text-center border-t border-blush-200/80 bg-gradient-to-b from-[#fdf6f8] to-[#fce8ee]/70">
+    <footer class="px-6 pt-10 pb-12 text-center border-t border-blush-200/80 bg-white/40 backdrop-blur-[2px]">
       <p class="text-sm text-charcoal-700 max-w-md mx-auto leading-relaxed mb-6">
         Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
       </p>
@@ -834,6 +846,7 @@ button:active,
       <p class="text-xs uppercase tracking-[0.25em] text-rosegold-600 mt-2">27 Desember 2026 • Tapin Selatan</p>
       <p class="text-[11px] text-rosegold-600/90 mt-5 tracking-wider font-medium"> Made with 🤍 by Hilal</p>
     </footer>
+  </div>
   </main>
 
   <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
