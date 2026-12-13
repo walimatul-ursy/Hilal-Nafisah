@@ -1444,7 +1444,7 @@ if (rsvpForm) {
         </svg>
       `;
 
-      const totalParticles = window.innerWidth < 640 ? 10 : 16;
+      const totalParticles = window.innerWidth < 640 ? 12 : 18;
       const fragment = document.createDocumentFragment();
 
       for (let i = 0; i < totalParticles; i++) {
@@ -1454,14 +1454,15 @@ if (rsvpForm) {
 
         const size = isSparkle ? (5 + (i % 3) * 2) : (16 + (i % 4) * 4);
         const leftPercent = Math.round(((i + 0.5) / totalParticles) * 100 + ((i % 2 === 0 ? 1 : -1) * 2));
-        const duration = 12 + (i % 5) * 3.5;
-        const delay = -((i * 2.1) % duration);
+        const duration = 11 + (i % 5) * 2.5;
+        // Delay negatif membuat partikel sudah tersebar di seluruh tinggi layar sejak awal dibuka
+        const delay = -((i * duration) / totalParticles);
 
         el.style.width = `${size}px`;
         el.style.height = `${size}px`;
         el.style.left = `${Math.max(3, Math.min(95, leftPercent))}%`;
         el.style.setProperty('--petal-duration', `${duration}s`);
-        el.style.setProperty('--petal-delay', `${delay}s`);
+        el.style.setProperty('--petal-delay', `${delay.toFixed(2)}s`);
 
         if (!isSparkle) {
           el.innerHTML = sakuraSvg;
@@ -1471,7 +1472,7 @@ if (rsvpForm) {
       }
 
       container.appendChild(fragment);
-      }
+    }
 
     function updateScrollProgress() {
       const bar = document.getElementById('scroll-progress-bar');
