@@ -330,7 +330,12 @@ button:active,
       html {
         font-size: 14.5px;
       }
-    }    
+    }   
+    
+    .responsive-cover-kicker {
+      font-size: clamp(15px, 4.3vw, 22px);
+      letter-spacing: clamp(0.08em, 0.35vw, 0.2em);
+      }
     
   </style>
 </head>
@@ -365,7 +370,7 @@ button:active,
     
     <!-- Konten Utama Cover -->
     <div class="relative z-10 max-w-md w-full flex flex-col items-center space-y-5">
-      <p class="uppercase tracking-[0.16em] sm:tracking-[0.24em] text-xl sm:text-2xl font-serif font-black text-[#6A093D] [-webkit-text-stroke:0.35px_#6A093D] text-center">
+      <p class="uppercase responsive-cover-kicker font-serif font-black text-[#6A093D] [-webkit-text-stroke:0.35px_#6A093D] text-center">
   WALIMATUL &rsquo;URSY
       </p>
       
