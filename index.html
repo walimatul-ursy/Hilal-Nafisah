@@ -2009,12 +2009,27 @@ if (rsvpForm) {
       });
     }
 
+    const keepAutoScrollSelectors = [
+      "#music-toggle-btn",
+      "#track-switch-btn",
+      "#animation-toggle-btn",
+    ].join(", ");
+
     ["touchstart", "wheel", "pointerdown"].forEach(function (evtName) {
       window.addEventListener(
         evtName,
         function (e) {
           if (btn.contains(e.target)) return;
           if (isCoverActive() && evtName !== "wheel") return;
+
+          if (
+            evtName !== "wheel" &&
+            e.target &&
+            e.target.closest(keepAutoScrollSelectors)
+          ) {
+            return;
+          }
+
           if (isAutoScrolling) {
             stopAutoScroll();
           } else if (!isCoverActive()) {
