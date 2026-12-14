@@ -1708,15 +1708,18 @@ if (rsvpForm) {
       }
     }
 
-    animationsEnabled = readSavedAnimationPref();
-    applyAnimationState(animationsEnabled, false);
+    document.addEventListener('DOMContentLoaded', () => {
+      animationsEnabled = readSavedAnimationPref();
+      applyAnimationState(animationsEnabled, false);
 
-    const animToggleBtn = document.getElementById('animation-toggle-btn');
-    if (animToggleBtn) {
-      animToggleBtn.addEventListener('click', () => {
-        applyAnimationState(!animationsEnabled, true);
-      });
-    }
+      const animToggleBtn = document.getElementById('animation-toggle-btn');
+      if (animToggleBtn) {
+        animToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyAnimationState(!animationsEnabled, true);
+        });
+      }
+    });
 </script>
 
   <!--
