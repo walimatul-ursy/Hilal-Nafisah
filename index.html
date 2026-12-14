@@ -404,28 +404,29 @@ button:active,
     }
 
     .anim-intro-hint {
+    .anim-intro-hint {
       position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      transform: translateY(-4px);
-      background: #560731;
-      color: #ffffff;
+      top: 50%;
+      left: calc(100% + 8px);
+      transform: translateY(-50%) translateX(-4px);
+      background: rgba(86, 7, 49, 0.94);
+      color: #fff;
       font-size: 10px;
       font-weight: 600;
       line-height: 1.35;
       white-space: nowrap;
-      padding: 5px 10px;
-      border-radius: 10px;
+      padding: 5px 9px;
+      border-radius: 9999px;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.3s ease, transform 0.3s ease;
-      box-shadow: 0 4px 12px rgba(86, 7, 49, 0.28);
+      box-shadow: 0 4px 12px rgba(86, 7, 49, 0.22);
       z-index: 45;
     }
 
     .anim-intro-hint.is-visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(-50%) translateX(0);
     }
     
   </style>
