@@ -371,6 +371,24 @@ button:active,
       font-size: 11px;
       line-height: 1;
     }
+
+    html[data-animations="off"] #ambient-particles {
+      display: none !important;
+    }
+
+    html[data-animations="off"] .anim-mengambang,
+    html[data-animations="off"] .animate-float,
+    html[data-animations="off"] .wish-card-anim {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    html[data-animations="off"] .reveal,
+    html[data-animations="off"] .reveal.active {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
     
   </style>
 </head>
@@ -1097,8 +1115,14 @@ button:active,
         document.getElementById('bottom-nav').classList.remove('hidden');
         document.getElementById('music-toggle-btn').classList.remove('hidden');
         if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
-        document.getElementById('ambient-particles').classList.remove('hidden');
-        initAmbientParticles();
+        const animToggleBtnEl = document.getElementById('animation-toggle-btn');
+        if (animToggleBtnEl) animToggleBtnEl.classList.remove('hidden');
+        if (typeof animationsEnabled === 'undefined' || animationsEnabled) {
+          document.getElementById('ambient-particles').classList.remove('hidden');
+          initAmbientParticles();
+        } else {
+          document.getElementById('ambient-particles').classList.add('hidden');
+        }
         triggerReveal();
         updateScrollProgress();
       }, 420);
@@ -1647,6 +1671,12 @@ if (rsvpForm) {
   <i id="auto-scroll-icon" class="fa-solid fa-play text-sm text-rosegold-500"></i>
   <span id="auto-scroll-label" class="sr-only">Auto Scroll</span>
 </button>
+
+  <!-- Tombol Toggle Animasi -->
+  <button id="animation-toggle-btn" type="button" aria-pressed="true" aria-label="Aktifkan atau Nonaktifkan Animasi" title="Toggle Animasi"
+    class="fixed top-4 left-16 z-40 w-11 h-11 rounded-full bg-white/95 text-[#6A093D] border border-rosegold-300 shadow-md flex items-center justify-center backdrop-blur-sm transition hover:bg-blush-50 hidden cursor-pointer">
+    <i id="animation-toggle-icon" class="fa-solid fa-wand-magic-sparkles text-sm text-rosegold-500"></i>
+  </button>
   
 <script>
   (function () {
