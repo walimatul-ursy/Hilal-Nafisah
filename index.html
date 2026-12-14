@@ -472,6 +472,13 @@ button:active,
   <button id="music-toggle-btn" type="button" aria-label="Putar atau Hentikan Musik" class="floating-control-btn is-dimmed fixed top-5 right-5 z-40 w-11 h-11 rounded-full bg-white/90 backdrop-blur-md border border-blush-200 text-blush-700 shadow-lg flex items-center justify-center hover:bg-blush-100 transition-all duration-300 hidden cursor-pointer">
     <i id="music-icon" class="fa-solid fa-music text-blush-600"></i>
   </button>
+
+  <!-- Tombol Ganti Lagu (Di Bawah Tombol Musik & Sejajar Tombol Animasi di Kiri) -->
+  <button id="track-switch-btn" type="button" aria-label="Ganti Lagu" title="Ganti Lagu"
+    class="floating-control-btn is-dimmed fixed top-20 right-5 z-40 px-2.5 h-11 rounded-full bg-white/90 backdrop-blur-md border border-blush-200 text-blush-700 shadow-lg flex items-center justify-center gap-1 hover:bg-blush-100 transition-all duration-300 hidden cursor-pointer">
+    <i class="fa-solid fa-forward-step text-xs text-rosegold-600"></i>
+    <span id="track-indicator" class="text-[11px] font-semibold tracking-wide">1/2</span>
+  </button>
   
   <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
   <!-- Background Seluruh Isi Undangan (Terkunci Stabil Saat Scroll Cepat) -->
@@ -1014,9 +1021,34 @@ button:active,
       }
     })();
 
-    // 2. Kontrol Musik Latar File MP3 Eksternal (<audio id="bg-music">)
+    // 2. Kontrol Musik Latar Multi-Lagu (<audio id="bg-music">)
     const bgMusic = document.getElementById('bg-music');
+    const trackSwitchBtn = document.getElementById('track-switch-btn');
+    const trackIndicator = document.getElementById('track-indicator');
+
+    const PLAYLIST = [
+      {
+        title: 'Lagu 1',
+        src: (bgMusic && bgMusic.getAttribute('src')) || 'https://raw.githubusercontent.com/walimatul-ursy/Hilal-Nafisah/main/Lagu-Pernikahan.mp3',
+      },
+      {
+        title: 'Lagu 2',
+        src: 'https://github.com/walimatul-ursy/Hilal-Nafisah/raw/refs/heads/main/Lagu-pernikahan2.mp3',
+      },
+    ];
+
+    let currentTrackIndex = 0;
     let isPlaying = false;
+
+    function updateTrackUI() {
+      if (trackIndicator) {
+        trackIndicator.textContent = `${currentTrackIndex + 1}/${PLAYLIST.length}`;
+      }
+      if (trackSwitchBtn) {
+        const nextIdx = (currentTrackIndex + 1) % PLAYLIST.length;
+        trackSwitchBtn.title = `Ganti ke ${PLAYLIST[nextIdx].title}`;
+      }
+    }
 
     function updateMusicIcon() {
       const icon = document.getElementById('music-icon');
@@ -1075,6 +1107,22 @@ button:active,
       updateMusicIcon();
     }
 
+    function switchTrack(index, autoPlay = true) {
+      if (!bgMusic || PLAYLIST.length === 0) return;
+      currentTrackIndex = ((index % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+      const track = PLAYLIST[currentTrackIndex];
+      bgMusic.src = track.src;
+      bgMusic.load();
+      updateTrackUI();
+
+      if (autoPlay) {
+        playBackgroundMusic();
+      }
+      if (typeof showToast === 'function') {
+        showToast(`Musik: ${track.title} (${currentTrackIndex + 1}/${PLAYLIST.length})`);
+      }
+    }
+
     if (bgMusic) {
       bgMusic.addEventListener('play', () => {
         isPlaying = true;
@@ -1091,6 +1139,8 @@ button:active,
       });
     }
 
+    updateTrackUI();
+
     document.getElementById('music-toggle-btn').addEventListener('click', () => {
       if (isPlaying || (bgMusic && !bgMusic.paused)) {
         pauseBackgroundMusic();
@@ -1099,6 +1149,13 @@ button:active,
       }
     });
 
+    if (trackSwitchBtn) {
+      trackSwitchBtn.addEventListener('click', () => {
+        const shouldPlay = isPlaying || (bgMusic && !bgMusic.paused) || true;
+        switchTrack(currentTrackIndex + 1, shouldPlay);
+      });
+    }
+    
     // 3. Buka Undangan dengan Transisi Fade & Slide Halus
     let isOpeningInvitation = false;
     document.getElementById('open-invitation-btn').addEventListener('click', () => {
@@ -1130,6 +1187,8 @@ button:active,
         if (autoScrollBtn) autoScrollBtn.classList.remove('hidden');
         const animToggleBtnEl = document.getElementById('animation-toggle-btn');
         if (animToggleBtnEl) animToggleBtnEl.classList.remove('hidden');
+        const trackSwitchBtnEl = document.getElementById('track-switch-btn');
+if (trackSwitchBtnEl) trackSwitchBtnEl.classList.remove('hidden');
         if (typeof animationsEnabled === 'undefined' || animationsEnabled) {
           document.getElementById('ambient-particles').classList.remove('hidden');
           initAmbientParticles();
@@ -1932,7 +1991,7 @@ if (rsvpForm) {
   // 9. Tombol kontrol transparan sejak awal dibuka, jelas saat disentuh, lalu meredup lagi setelah ditekan
     (function initDimAfterPress() {
       const DIM_DELAY_MS = 3000; // ubah sesuai kebutuhan (3000 = 3 detik)
-      const btnIds = ['music-toggle-btn', 'auto-scroll-btn', 'animation-toggle-btn'];
+      const btnIds = ['music-toggle-btn', 'track-switch-btn', 'auto-scroll-btn', 'animation-toggle-btn'];
       const timers = new Map();
 
       function clearDim(btn) {
