@@ -1635,7 +1635,89 @@ if (rsvpForm) {
       triggerReveal();
       updateScrollProgress();
     }, { passive: true });
-  </script>
+
+  // 8. Kontrol Aktif / Nonaktif Animasi Kapan Saja
+    const ANIMATION_PREF_KEY = 'hilal_nafisah_animations_enabled';
+    let animationsEnabled = true;
+
+    function readSavedAnimationPref() {
+      try {
+        const saved = localStorage.getItem(ANIMATION_PREF_KEY);
+        if (saved === 'false' || saved === '0' || saved === 'off') {
+          return false;
+        }
+        if (saved === 'true' || saved === '1' || saved === 'on') {
+          return true;
+        }
+      } catch (err) {
+        console.warn('Gagal membaca preferensi animasi:', err);
+      }
+      return true;
+    }
+
+    function saveAnimationPref(enabled) {
+      try {
+        localStorage.setItem(ANIMATION_PREF_KEY, enabled ? 'on' : 'off');
+      } catch (err) {
+        console.warn('Gagal menyimpan preferensi animasi:', err);
+      }
+    }
+
+    function updateAnimationToggleUI() {
+      const btn = document.getElementById('animation-toggle-btn');
+      const icon = document.getElementById('animation-toggle-icon');
+      if (!btn || !icon) return;
+
+      btn.setAttribute('aria-pressed', String(animationsEnabled));
+      btn.title = animationsEnabled ? 'Nonaktifkan Animasi' : 'Aktifkan Animasi';
+
+      if (animationsEnabled) {
+        icon.className = 'fa-solid fa-wand-magic-sparkles text-sm text-rosegold-500';
+        btn.classList.remove('opacity-65');
+      } else {
+        icon.className = 'fa-solid fa-ban text-sm text-charcoal-700';
+        btn.classList.add('opacity-65');
+      }
+    }
+
+    function applyAnimationState(enabled, notifyUser = false) {
+      animationsEnabled = Boolean(enabled);
+      const root = document.documentElement;
+      const particlesEl = document.getElementById('ambient-particles');
+      const cover = document.getElementById('opening-cover');
+
+      if (animationsEnabled) {
+        root.setAttribute('data-animations', 'on');
+        if (particlesEl && cover && cover.classList.contains('hidden')) {
+          particlesEl.classList.remove('hidden');
+          initAmbientParticles();
+        }
+        triggerReveal();
+      } else {
+        root.setAttribute('data-animations', 'off');
+        if (particlesEl) {
+          particlesEl.classList.add('hidden');
+        }
+      }
+
+      updateAnimationToggleUI();
+      saveAnimationPref(animationsEnabled);
+
+      if (notifyUser && typeof showToast === 'function') {
+        showToast(animationsEnabled ? 'Animasi diaktifkan' : 'Animasi dinonaktifkan');
+      }
+    }
+
+    animationsEnabled = readSavedAnimationPref();
+    applyAnimationState(animationsEnabled, false);
+
+    const animToggleBtn = document.getElementById('animation-toggle-btn');
+    if (animToggleBtn) {
+      animToggleBtn.addEventListener('click', () => {
+        applyAnimationState(!animationsEnabled, true);
+      });
+    }
+</script>
 
   <!--
   <script>
