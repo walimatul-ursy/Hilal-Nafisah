@@ -360,13 +360,13 @@ button:active,
     }
 
     .floating-control-btn.is-dimmed {
-      opacity: 0.48 !important;
+      opacity: 0.48;
     }
 
-    .floating-control-btn.is-dimmed.is-active-touch,
     .floating-control-btn.is-dimmed:hover,
-    .floating-control-btn.is-dimmed:focus-visible {
-      opacity: 0.98 !important;
+    .floating-control-btn.is-dimmed:focus-visible,
+    .floating-control-btn.is-dimmed:active {
+      opacity: 0.98;
     }
 
     #open-invitation-btn.responsive-cover-btn span {
@@ -1924,36 +1924,43 @@ if (rsvpForm) {
     updateButtonUI();
   })();
   
-  // 9. Tombol kontrol transparan sejak awal dibuka, jelas saat disentuh, lalu meredup otomatis setelah dilepas
+  // 9. Tombol kontrol transparan sejak awal dibuka, jelas saat disentuh, lalu meredup lagi setelah ditekan
     (function initDimAfterPress() {
-      const DIM_DELAY_MS = 3000; // 3 detik setelah ditekan
+      const DIM_DELAY_MS = 3000; // ubah sesuai kebutuhan (3000 = 3 detik)
       const btnIds = ['music-toggle-btn', 'auto-scroll-btn', 'animation-toggle-btn'];
       const timers = new Map();
 
-      function clearTimer(btn) {
+      function clearDim(btn) {
+        if (!btn) return;
         const existing = timers.get(btn);
         if (existing) {
           clearTimeout(existing);
           timers.delete(btn);
         }
+        btn.classList.remove('is-dimmed');
       }
 
-      function setDimNow(btn) {
+      function applyDim(btn) {
         if (!btn) return;
-        clearTimer(btn);
-        btn.classList.remove('is-active-touch');
+        const existing = timers.get(btn);
+        if (existing) {
+          clearTimeout(existing);
+          timers.delete(btn);
+        }
         btn.classList.add('is-dimmed');
       }
 
-      function scheduleDimAfterRelease(btn) {
+      function scheduleDim(btn) {
         if (!btn) return;
-        clearTimer(btn);
-        const timerId = setTimeout(() => {
-          btn.classList.remove('is-active-touch');
-          btn.classList.add('is-dimmed');
+        const existing = timers.get(btn);
+        if (existing) {
+          clearTimeout(existing);
           timers.delete(btn);
+        }
+        const t = setTimeout(() => {
+          btn.classList.add('is-dimmed');
         }, DIM_DELAY_MS);
-        timers.set(btn, timerId);
+        timers.set(btn, t);
       }
 
       function bindDimEvents() {
@@ -1961,23 +1968,21 @@ if (rsvpForm) {
           const btn = document.getElementById(id);
           if (!btn) return;
 
-          setDimNow(btn);
-
-          btn.addEventListener('pointerdown', () => {
-            clearTimer(btn);
-            btn.classList.add('is-dimmed', 'is-active-touch');
-          }, { passive: true });
-
-          btn.addEventListener('pointerup', () => {
-            scheduleDimAfterRelease(btn);
-          }, { passive: true });
-
-          btn.addEventListener('pointercancel', () => {
-            scheduleDimAfterRelease(btn);
-          }, { passive: true });
+          // Pastikan sejak awal tetap transparan
+          applyDim(btn);
 
           btn.addEventListener('click', () => {
-            scheduleDimAfterRelease(btn);
+            scheduleDim(btn);
+          });
+
+          btn.addEventListener('pointerenter', () => {
+            clearDim(btn);
+          });
+
+          btn.addEventListener('pointerleave', () => {
+            if (!btn.classList.contains('hidden')) {
+              scheduleDim(btn);
+            }
           });
         });
 
@@ -1987,7 +1992,7 @@ if (rsvpForm) {
             setTimeout(() => {
               btnIds.forEach((id) => {
                 const btn = document.getElementById(id);
-                if (btn) setDimNow(btn);
+                if (btn) applyDim(btn);
               });
             }, 450);
           });
