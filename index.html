@@ -708,9 +708,11 @@ button:active,
             <a href="https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7" onclick="return openMapsLink(event, this);" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-xs font-medium hover:bg-blush-600 transition-colors shadow-sm">
               <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
             </a>
-            <button type="button" onclick="openMapsQrModal('Akad Nikah', 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
-              <i class="fa-solid fa-qrcode text-blush-600"></i> QR Maps
+            
+            <button type="button" onclick="openMapsQrModal('Akad Nikah', 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7')" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
+  <i class="fa-solid fa-qrcode text-blush-600"></i> QR Maps
             </button>
+            
             <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+Nikah+Hilal+%26+Nafisah&dates=20261227T010000Z/20261227T020000Z&details=Akad+Nikah+Muhammad+Hilal+Nazmi+%26+Siti+Nafisah&location=Rumah+Mempelai+Wanita%2C+Jalan+Kh.+Mahyudin%2C+RT.6%2FRW.2+Desa+Harapan+Masa%2C+Kec.+Tapin+Selatan%2C+Kab.+Tapin" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fdf6f8] text-blush-800 border border-blush-200 text-xs font-medium hover:bg-blush-100 transition-colors">
               <i class="fa-regular fa-calendar-plus"></i> Save The Date
             </a>
@@ -752,9 +754,11 @@ button:active,
             <a href="https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7" onclick="return openMapsLink(event, this);" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-xs font-medium hover:bg-blush-600 transition-colors shadow-sm">
               <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
             </a>
-            <button type="button" onclick="openMapsQrModal('Resepsi Pernikahan', 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
-              <i class="fa-solid fa-qrcode text-blush-600"></i> QR Maps
+            
+            <button type="button" onclick="openMapsQrModal('Resepsi Pernikahan', 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7')" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
+  <i class="fa-solid fa-qrcode text-blush-600"></i> QR Maps
             </button>
+            
             <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Resepsi+Pernikahan+Hilal+%26+Nafisah&dates=20261227T020000Z/20261227T060000Z&details=Resepsi+Pernikahan+Muhammad+Hilal+Nazmi+%26+Siti+Nafisah&location=Rumah+Mempelai+Wanita%2C+Jalan+Kh.+Mahyudin%2C+RT.6%2FRW.2+Desa+Harapan+Masa%2C+Kec.+Tapin+Selatan%2C+Kab.+Tapin" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#fdf6f8] text-blush-800 border border-blush-200 text-xs font-medium hover:bg-blush-100 transition-colors">
               <i class="fa-regular fa-calendar-plus"></i> Save The Date
             </a>
@@ -1307,6 +1311,7 @@ if (trackSwitchBtnEl) trackSwitchBtnEl.classList.remove('hidden');
     let currentMapsUrl = DEFAULT_MAPS_URL;
 
     function openMapsQrModal(eventLabel, mapsUrl) {
+      return ; //Dinonaktifkan Sementara
       try {
         currentMapsUrl = mapsUrl || DEFAULT_MAPS_URL;
         const modal = document.getElementById('maps-qr-modal');
