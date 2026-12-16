@@ -740,11 +740,11 @@ button:active,
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <a href="https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7" onclick="return openMapsLink(event, this);" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-xs font-medium hover:bg-blush-600 transition-colors shadow-sm">
+            <a href="https://maps.app.goo.gl/DjhmhE72ziVtzEk97?g_st=ac" onclick="return openMapsLink(event, this);" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-xs font-medium hover:bg-blush-600 transition-colors shadow-sm">
               <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
             </a>
             
-            <button type="button" onclick="openMapsQrModal('Akad Nikah', 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7')" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
+            <button type="button" onclick="openMapsQrModal('Akad Nikah', 'https://maps.app.goo.gl/DjhmhE72ziVtzEk97?g_st=ac')" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
   <i class="fa-solid fa-qrcode text-blush-600"></i> QR Maps
             </button>
             
@@ -786,11 +786,11 @@ button:active,
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <a href="https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7" onclick="return openMapsLink(event, this);" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-xs font-medium hover:bg-blush-600 transition-colors shadow-sm">
+            <a href="https://maps.app.goo.gl/DjhmhE72ziVtzEk97?g_st=ac" onclick="return openMapsLink(event, this);" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-blush-700 text-white text-xs font-medium hover:bg-blush-600 transition-colors shadow-sm">
               <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
             </a>
             
-            <button type="button" onclick="openMapsQrModal('Resepsi Pernikahan', 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7')" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
+            <button type="button" onclick="openMapsQrModal('Resepsi Pernikahan', 'https://maps.app.goo.gl/DjhmhE72ziVtzEk97?g_st=ac')" class="hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-blush-800 border border-blush-200 text-xs font-medium hover:bg-[#fdf6f8] transition-colors cursor-pointer">
   <i class="fa-solid fa-qrcode text-blush-600"></i> QR Maps
             </button>
             
@@ -816,11 +816,11 @@ button:active,
         </p>
 
         <div class="w-52 h-52 mx-auto rounded-2xl bg-[#fdf6f8] border border-blush-200 p-3 flex items-center justify-center shadow-inner mb-4">
-          <img id="maps-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fmaps.app.goo.gl%2FwXbhuVPpgCUJQzEh7" alt="QR Code Lokasi Google Maps" onerror="this.onerror=null; this.src='https://placehold.co/200x200/FDF2F5/880E4F?text=QR+Maps';" class="w-full h-full object-contain rounded-xl" />
+          <img id="maps-qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=https%3A%2F%2Fmaps.app.goo.gl%2FDjhmhE72ziVtzEk97%3Fg_st%3Dac" alt="QR Code Lokasi Google Maps" onerror="this.onerror=null; this.src='https://placehold.co/200x200/FDF2F5/880E4F?text=QR+Maps';" class="w-full h-full object-contain rounded-xl" />
         </div>
 
         <p id="maps-qr-url-text" class="text-[11px] font-mono text-rosegold-600 bg-[#fdf6f8] rounded-xl px-3 py-2 mb-4 break-all border border-blush-100">
-          https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7
+          https://maps.app.goo.gl/DjhmhE72ziVtzEk97?g_st=ac
         </p>
 
         <div class="flex gap-2.5 justify-center">
@@ -1342,7 +1342,7 @@ if (trackSwitchBtnEl) trackSwitchBtnEl.classList.remove('hidden');
       }
     }
 
-    const DEFAULT_MAPS_URL = 'https://maps.app.goo.gl/wXbhuVPpgCUJQzEh7';
+    const DEFAULT_MAPS_URL = 'https://maps.app.goo.gl/DjhmhE72ziVtzEk97?g_st=ac';
     let currentMapsUrl = DEFAULT_MAPS_URL;
 
     function openMapsQrModal(eventLabel, mapsUrl) {
